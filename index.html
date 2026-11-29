@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Provas Online</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="lateral">
+        <div class="lateral2">
+            <button type="button" class="item-menu"><i class="fa-solid fa-chart-pie"></i> Painel</button>
+            <button type="button" class="item-menu"><i class="fa-solid fa-file-pen"></i> Prova</button>
+            <button type="button" class="item-menu"><i class="fa-solid fa-book"></i> Disciplinas</button>
+            <button type="button" class="item-menu"><i class="fa-solid fa-chart-simple"></i> Notas</button>
+        </div>
+
+        <div class="lateral3">
+            <button type="button" class="item-menu"><i class="fa-solid fa-gear"></i> Configurações</button>
+            <button type="button" class="item-menu"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+        </div>
+    </div>
+
+    <div class="prova-card">
+        <h1 class="center">Painel Principal da Prova</h1>
+
+        <div class="barra-topo">
+            <b>Tempo restante: <span id="tempo-restante">15:00</span></b>
+            <input type="button" class="btn-finalizar" value="Finalizar Prova" id="finalizar-prova">
+        </div>
+
+        <br><br><b id="questao-numero">Questão 1 de 10</b>
+        <p id="enunciado-questao"><b>Qual das seguintes é uma linguagem de programação popular para o desenvolvimento de páginas web multimídia?</b></p>
+
+        <div class="alternativas">
+            <label class="alternativa">
+                <input type="radio" name="resposta" value="A">
+                <span id="alternativa-a">A. JavaScript</span>
+            </label>
+
+            <label class="alternativa">
+                <input type="radio" name="resposta" value="B">
+                <span id="alternativa-b">B. COBOL</span>
+            </label>
+
+            <label class="alternativa">
+                <input type="radio" name="resposta" value="C">
+                <span id="alternativa-c">C. COBOL</span>
+            </label>
+
+            <label class="alternativa">
+                <input type="radio" name="resposta" value="D">
+                <span id="alternativa-d">D. COBOL</span>
+            </label>
+        </div>
+
+        <br>
+        <div class="paginacao-questoes">
+            <input class="anterior" type="button" value="Anterior" onclick="questaoAnterior()">
+            <input type="button" value="1" onclick="irParaQuestao(1)">
+            <input type="button" value="2" onclick="irParaQuestao(2)">
+            <input type="button" value="3" onclick="irParaQuestao(3)">
+            <input type="button" value="4" onclick="irParaQuestao(4)">
+            <input type="button" value="5" onclick="irParaQuestao(5)">
+            <input type="button" value="6" onclick="irParaQuestao(6)">
+            <input type="button" value="7" onclick="irParaQuestao(7)">
+            <input type="button" value="8" onclick="irParaQuestao(8)">
+            <input type="button" value="9" onclick="irParaQuestao(9)">
+            <input type="button" value="10" onclick="irParaQuestao(10)">
+            <input class="proximo" type="button" value="Proximo" onclick="proximaQuestao()">
+        </div>
+    </div>
+
+    <div id="resultado-prova" class="resultado-card" style="display: none;">
+        <h2>Resultado da Prova</h2>
+        <p id="resumo-acertos">Acertos: 0 de 10</p>
+        <p id="resumo-erros">Erros: 0 de 10</p>
+    </div>
+
+    <div class="lateral-direita">
+        <p><b>Status das Questões</b></p>
+        <div class="status-questoes">
+            <button type="button" class="questao-status">1</button>
+            <button type="button" class="questao-status">2</button>
+            <button type="button" class="questao-status">3</button>
+            <button type="button" class="questao-status">4</button>
+            <button type="button" class="questao-status">5</button>
+            <button type="button" class="questao-status">6</button>
+            <button type="button" class="questao-status">7</button>
+            <button type="button" class="questao-status">8</button>
+            <button type="button" class="questao-status">9</button>
+            <button type="button" class="questao-status">10</button>
+        </div>
+
+        <div>
+            <p>Legenda</p>
+            <div class="legenda">
+                <div class="legenda-item">
+                    <span class="legenda-cor respondida"></span>
+                    <span>Respondida</span>
+                </div>
+                <div class="legenda-item">
+                    <span class="legenda-cor nao-respondida"></span>
+                    <span>Não Respondida</span>
+                </div>
+                <div class="legenda-item">
+                    <span class="legenda-cor marcada"></span>
+                    <span>Marcada para Revisão</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/estilo.js"></script>
+</body>
+</html>
